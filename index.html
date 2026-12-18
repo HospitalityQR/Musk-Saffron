@@ -12,6 +12,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
         html, body {
             position: fixed;
@@ -36,55 +37,96 @@
                 object-fit: contain;
             }
         }
-        .sound-btn {
+        .tap-overlay {
             position: fixed;
-            top: 16px;
+            inset: 0;
+            z-index: 20;
+            cursor: pointer;
+            background: transparent;
+        }
+        .tap-overlay.hidden {
+            display: none;
+        }
+        .sound-hint {
+            position: fixed;
+            top: 18px;
             right: 16px;
-            z-index: 10;
-            background: rgba(0, 0, 0, 0.72);
+            z-index: 21;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.65);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 999px;
             padding: 8px 14px;
             font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 13px;
             font-weight: 600;
-            cursor: pointer;
             backdrop-filter: blur(6px);
         }
-        .sound-btn.hidden {
+        .sound-hint.hidden {
             display: none;
         }
     </style>
 </head>
 <body>
-    <button id="unmuteBtn" class="sound-btn" type="button">🔊 Tap for Sound</button>
-    <video id="welcomeVideo" src="video.mp4?v=3" poster="poster.jpg?v=3" controls autoplay muted playsinline preload="auto"></video>
+    <video id="welcomeVideo" src="video.mp4?v=4" poster="poster.jpg?v=4" controls autoplay playsinline preload="auto"></video>
+    <div id="tapOverlay" class="tap-overlay hidden" aria-label="Tap anywhere for sound"></div>
+    <div id="soundHint" class="sound-hint hidden">🔊 Tap anywhere for Sound</div>
     <script>
         (function () {
             var video = document.getElementById('welcomeVideo');
-            var btn = document.getElementById('unmuteBtn');
+            var overlay = document.getElementById('tapOverlay');
+            var hint = document.getElementById('soundHint');
 
-            function syncBtn() {
-                if (!video.muted && !video.paused) {
-                    btn.classList.add('hidden');
+            function showTapToUnmute(show) {
+                if (show) {
+                    overlay.classList.remove('hidden');
+                    hint.classList.remove('hidden');
                 } else {
-                    btn.classList.remove('hidden');
-                    btn.textContent = video.paused ? '▶ Play with Sound' : '🔊 Tap for Sound';
+                    overlay.classList.add('hidden');
+                    hint.classList.add('hidden');
                 }
             }
 
             function enableSound() {
                 video.muted = false;
-                video.play().catch(function () {});
-                syncBtn();
+                video.volume = 1;
+                var p = video.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(function () {
+                        showTapToUnmute(false);
+                    }).catch(function () {});
+                } else {
+                    showTapToUnmute(false);
+                }
             }
 
-            btn.addEventListener('click', enableSound);
-            video.addEventListener('volumechange', syncBtn);
-            video.addEventListener('play', syncBtn);
-            video.addEventListener('pause', syncBtn);
-            syncBtn();
+            function startPlayback() {
+                video.muted = false;
+                video.volume = 1;
+                var p = video.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(function () {
+                        video.muted = true;
+                        video.play().catch(function () {});
+                        showTapToUnmute(true);
+                    });
+                }
+            }
+
+            overlay.addEventListener('click', enableSound);
+            overlay.addEventListener('touchend', function (e) {
+                e.preventDefault();
+                enableSound();
+            }, { passive: false });
+
+            video.addEventListener('volumechange', function () {
+                if (!video.muted && !video.paused) {
+                    showTapToUnmute(false);
+                }
+            });
+
+            startPlayback();
         })();
     </script>
 </body>
