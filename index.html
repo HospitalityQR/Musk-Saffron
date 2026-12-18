@@ -44,14 +44,11 @@
             cursor: pointer;
             background: transparent;
         }
-        .tap-overlay.hidden {
-            display: none;
-        }
     </style>
 </head>
 <body>
-    <video id="welcomeVideo" src="video.mp4?v=6" poster="poster.jpg?v=6" controls autoplay playsinline preload="auto"></video>
-    <div id="tapOverlay" class="tap-overlay" aria-label="Tap anywhere to play with sound"></div>
+    <video id="welcomeVideo" src="video.mp4?v=7" poster="poster.jpg?v=7" autoplay playsinline preload="auto"></video>
+    <div id="tapOverlay" class="tap-overlay" aria-label="Tap to play video"></div>
     <script>
         (function () {
             var video = document.getElementById('welcomeVideo');
@@ -59,21 +56,15 @@
 
             video.muted = false;
             video.volume = 1;
-
-            var playPromise = video.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-                playPromise.then(function () {
-                    overlay.classList.add('hidden');
-                }).catch(function () {
-                    // Keep unmuted; wait for a single tap anywhere to start with sound
-                });
-            }
+            video.play().catch(function () {});
 
             function playWithSound() {
                 video.muted = false;
                 video.volume = 1;
+                if (video.ended) {
+                    video.currentTime = 0;
+                }
                 video.play().catch(function () {});
-                overlay.classList.add('hidden');
             }
 
             overlay.addEventListener('click', playWithSound);
