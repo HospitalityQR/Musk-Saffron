@@ -7,34 +7,41 @@ $liveUrl = "https://hospitalityqr.github.io/Musk-Saffron/"
 
 Set-Location $workDir
 
-Write-Host "`n[1/5] Copying uploaded video..." -ForegroundColor Cyan
-Copy-Item -Path $uploadedVideo -Destination (Join-Path $workDir "video.mp4") -Force
-
-Write-Host "[2/5] Checking Python dependencies..." -ForegroundColor Cyan
-$ErrorActionPreference = "Continue"
-python -c "import qrcode, PIL, numpy, cv2" *> $null
-if ($LASTEXITCODE -ne 0) {
-    pip install qrcode pillow numpy opencv-python
+if (-not (Test-Path (Join-Path $workDir "video.mp4"))) {
+    Write-Host "`n[1/5] Copying uploaded video..." -ForegroundColor Cyan
+    Copy-Item -Path $uploadedVideo -Destination (Join-Path $workDir "video.mp4") -Force
+} else {
+    Write-Host "`n[1/5] video.mp4 already present." -ForegroundColor Cyan
 }
-$ErrorActionPreference = "Stop"
 
-Write-Host "[3/5] Generating logo, poster & center-logo QR code..." -ForegroundColor Cyan
-python generate_qr.py
-if ($LASTEXITCODE -ne 0) { throw "generate_qr.py failed." }
+if (-not (Test-Path (Join-Path $workDir "qr_code.png"))) {
+    Write-Host "[2/5] Checking Python dependencies..." -ForegroundColor Cyan
+    $ErrorActionPreference = "Continue"
+    python -c "import qrcode, PIL, numpy, cv2" *> $null
+    if ($LASTEXITCODE -ne 0) {
+        pip install qrcode pillow numpy opencv-python
+    }
+    $ErrorActionPreference = "Stop"
 
-Write-Host "[4/5] Initializing & pushing to GitHub ($repoUrl)..." -ForegroundColor Cyan
+    Write-Host "[3/5] Generating logo, poster & center-logo QR code..." -ForegroundColor Cyan
+    python generate_qr.py
+    if ($LASTEXITCODE -ne 0) { throw "generate_qr.py failed." }
+} else {
+    Write-Host "[2/5] & [3/5] qr_code.png and logo already generated." -ForegroundColor Cyan
+}
+
+Write-Host "[4/5] Syncing & pushing to GitHub ($repoUrl)..." -ForegroundColor Cyan
 if (-not (Test-Path (Join-Path $workDir ".git"))) {
     git init
     git branch -M main
     git remote add origin $repoUrl
 }
 
-$ErrorActionPreference = "Continue"
-$hasName = git config user.name
-if (-not $hasName) { git config user.name "HospitalityQR" }
-$hasEmail = git config user.email
-if (-not $hasEmail) { git config user.email "namangarg620@gmail.com" }
+git config http.postBuffer 524288000
+if (-not (git config user.name)) { git config user.name "HospitalityQR" }
+if (-not (git config user.email)) { git config user.email "namangarg620@gmail.com" }
 
+$ErrorActionPreference = "Continue"
 git fetch origin main *> $null
 if ($LASTEXITCODE -eq 0) {
     git pull origin main --allow-unrelated-histories --no-edit *> $null
@@ -42,11 +49,16 @@ if ($LASTEXITCODE -eq 0) {
 $ErrorActionPreference = "Stop"
 
 git add index.html generate_qr.py deploy.ps1 video.mp4 poster.jpg logo_with_gold_rim.png qr_code.png qr_card_printable.png
-git commit -m "Deploy Musk Saffron video landing page and center-logo QR code"
-if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
+$pending = git status --porcelain
+if ($pending) {
+    git commit -m "Deploy Musk Saffron video landing page and center-logo QR code"
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
+} else {
+    Write-Host "Everything already committed locally. Pushing to origin main..." -ForegroundColor Cyan
+}
 
 git push -u origin main
-if ($LASTEXITCODE -ne 0) { throw "git push failed." }
+if ($LASTEXITCODE -ne 0) { throw "git push failed. Check GitHub login or repo URL." }
 
 Write-Host "[5/5] Enabling GitHub Pages (if gh CLI is signed in)..." -ForegroundColor Cyan
 $ErrorActionPreference = "Continue"
