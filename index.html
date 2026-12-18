@@ -2,250 +2,60 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Musk Saffron Cafe &amp; Restaurant | Indore</title>
-
-    <meta name="description" content="Musk Saffron Cafe &amp; Restaurant — 100% Pure Vegetarian, Indore. Every Visit, A Special Memory.">
-    <meta name="theme-color" content="#1A0505">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <title>Musk Saffron</title>
     <style>
-        :root {
-            --bg-deep: #140304;
-            --bg-mid: #2b0709;
-            --gold-primary: #d4af37;
-            --gold-light: #f9e29c;
-            --crimson: #8f161a;
-            --text-cream: #faf4e8;
-            --text-muted: #e5d4be;
-            --font-serif: 'Cinzel', 'Playfair Display', serif;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
         }
-
-        body {
-            font-family: var(--font-sans);
-            background: radial-gradient(circle at 50% 18%, #470d10 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
-            color: var(--text-cream);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 12px;
-        }
-
-        .luxury-frame {
+        html, body {
             width: 100%;
-            max-width: 440px;
-            background: linear-gradient(180deg, rgba(46, 8, 10, 0.96) 0%, rgba(20, 3, 4, 0.98) 100%);
-            border: 2.5px solid var(--gold-primary);
-            border-radius: 22px;
-            padding: 20px 16px 18px;
-            position: relative;
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 175, 55, 0.2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .luxury-frame::before {
-            content: '';
-            position: absolute;
-            inset: 7px;
-            border: 1px solid rgba(249, 226, 156, 0.45);
-            border-radius: 15px;
-            pointer-events: none;
-        }
-
-        .corner-ornament {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            pointer-events: none;
-        }
-        .corner-tl { top: 12px; left: 12px; border-top: 2px solid var(--gold-light); border-left: 2px solid var(--gold-light); }
-        .corner-tr { top: 12px; right: 12px; border-top: 2px solid var(--gold-light); border-right: 2px solid var(--gold-light); }
-        .corner-bl { bottom: 12px; left: 12px; border-bottom: 2px solid var(--gold-light); border-left: 2px solid var(--gold-light); }
-        .corner-br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--gold-light); border-right: 2px solid var(--gold-light); }
-
-        .brand-logo {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
-            position: relative;
-            z-index: 2;
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #fbf0c4 0%, #d4af37 55%, #f9e29c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            position: relative;
-            z-index: 2;
-        }
-
-        .brand-subtitle {
-            margin-top: 4px;
-            font-size: 0.74rem;
-            letter-spacing: 1.8px;
-            color: var(--gold-light);
-            font-weight: 600;
-            text-transform: uppercase;
-            position: relative;
-            z-index: 2;
-        }
-
-        .veg-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            background: rgba(0, 0, 0, 0.35);
-            font-size: 0.72rem;
-            letter-spacing: 1.2px;
-            color: var(--text-cream);
-            position: relative;
-            z-index: 2;
-        }
-
-        .veg-dot {
-            width: 11px;
-            height: 11px;
-            border: 1.5px solid #22c55e;
-            border-radius: 2px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .veg-dot::after {
-            content: '';
-            width: 5px;
-            height: 5px;
-            background: #22c55e;
-            border-radius: 50%;
-        }
-
-        .video-shell {
-            width: 100%;
-            margin-top: 14px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1.5px solid rgba(249, 226, 156, 0.65);
+            height: 100%;
             background: #000;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
-            position: relative;
-            z-index: 2;
+            overflow: hidden;
         }
-
         video {
-            width: 100%;
-            max-height: 66vh;
+            width: 100vw;
+            height: 100dvh;
             display: block;
             object-fit: contain;
             background: #000;
         }
-
         .sound-btn {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            z-index: 5;
-            background: linear-gradient(135deg, #fbf0c4 0%, #d4af37 100%);
-            color: #1f0506;
-            border: none;
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.72);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 999px;
             padding: 8px 14px;
-            font-family: var(--font-sans);
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            backdrop-filter: blur(6px);
         }
-
         .sound-btn.hidden {
             display: none;
-        }
-
-        .tagline {
-            margin-top: 14px;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 0.94rem;
-            color: var(--gold-light);
-            letter-spacing: 0.6px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .footer-note {
-            margin-top: 6px;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            position: relative;
-            z-index: 2;
         }
     </style>
 </head>
 <body>
-    <main class="luxury-frame">
-        <span class="corner-ornament corner-tl"></span>
-        <span class="corner-ornament corner-tr"></span>
-        <span class="corner-ornament corner-bl"></span>
-        <span class="corner-ornament corner-br"></span>
-
-        <img class="brand-logo" src="logo_with_gold_rim.png?v=1" alt="Musk Saffron Logo">
-        <h1 class="brand-title">Musk Saffron</h1>
-        <p class="brand-subtitle">Cafe &bull; Restaurant &bull; Indore</p>
-
-        <div class="veg-badge">
-            <span class="veg-dot" aria-hidden="true"></span>
-            <span>100% PURE VEGETARIAN</span>
-        </div>
-
-        <div class="video-shell">
-            <button id="unmuteBtn" class="sound-btn" type="button">🔊 Tap for Sound</button>
-            <video id="welcomeVideo" src="video.mp4?v=1" poster="poster.jpg?v=1" controls autoplay muted playsinline preload="auto"></video>
-        </div>
-
-        <p class="tagline">&ldquo;Every Visit, A Special Memory&rdquo;</p>
-        <p class="footer-note">Thank you for choosing Musk Saffron</p>
-    </main>
-
+    <button id="unmuteBtn" class="sound-btn" type="button">🔊 Tap for Sound</button>
+    <video id="welcomeVideo" src="video.mp4?v=2" poster="poster.jpg?v=2" controls autoplay muted playsinline preload="auto"></video>
     <script>
         (function () {
             var video = document.getElementById('welcomeVideo');
             var btn = document.getElementById('unmuteBtn');
 
-            function updateButton() {
+            function syncBtn() {
                 if (!video.muted && !video.paused) {
                     btn.classList.add('hidden');
                 } else {
@@ -254,16 +64,17 @@
                 }
             }
 
-            btn.addEventListener('click', function () {
+            function enableSound() {
                 video.muted = false;
                 video.play().catch(function () {});
-                updateButton();
-            });
+                syncBtn();
+            }
 
-            video.addEventListener('volumechange', updateButton);
-            video.addEventListener('play', updateButton);
-            video.addEventListener('pause', updateButton);
-            updateButton();
+            btn.addEventListener('click', enableSound);
+            video.addEventListener('volumechange', syncBtn);
+            video.addEventListener('play', syncBtn);
+            video.addEventListener('pause', syncBtn);
+            syncBtn();
         })();
     </script>
 </body>
