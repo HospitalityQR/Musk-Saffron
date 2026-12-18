@@ -47,86 +47,31 @@
         .tap-overlay.hidden {
             display: none;
         }
-        .sound-hint {
-            position: fixed;
-            top: 18px;
-            right: 16px;
-            z-index: 21;
-            pointer-events: none;
-            background: rgba(0, 0, 0, 0.65);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 999px;
-            padding: 8px 14px;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            backdrop-filter: blur(6px);
-        }
-        .sound-hint.hidden {
-            display: none;
-        }
     </style>
 </head>
 <body>
-    <video id="welcomeVideo" src="video.mp4?v=4" poster="poster.jpg?v=4" controls autoplay playsinline preload="auto"></video>
-    <div id="tapOverlay" class="tap-overlay hidden" aria-label="Tap anywhere for sound"></div>
-    <div id="soundHint" class="sound-hint hidden">🔊 Tap anywhere for Sound</div>
+    <video id="welcomeVideo" src="video.mp4?v=5" poster="poster.jpg?v=5" controls autoplay muted playsinline preload="auto"></video>
+    <div id="tapOverlay" class="tap-overlay" aria-label="Tap anywhere to play with sound"></div>
     <script>
         (function () {
             var video = document.getElementById('welcomeVideo');
             var overlay = document.getElementById('tapOverlay');
-            var hint = document.getElementById('soundHint');
 
-            function showTapToUnmute(show) {
-                if (show) {
-                    overlay.classList.remove('hidden');
-                    hint.classList.remove('hidden');
-                } else {
-                    overlay.classList.add('hidden');
-                    hint.classList.add('hidden');
-                }
-            }
+            // Ensure autoplay starts immediately on mobile
+            video.play().catch(function () {});
 
-            function enableSound() {
+            function unlockWithSound() {
                 video.muted = false;
                 video.volume = 1;
-                var p = video.play();
-                if (p && typeof p.then === 'function') {
-                    p.then(function () {
-                        showTapToUnmute(false);
-                    }).catch(function () {});
-                } else {
-                    showTapToUnmute(false);
-                }
+                video.play().catch(function () {});
+                overlay.classList.add('hidden');
             }
 
-            function startPlayback() {
-                video.muted = false;
-                video.volume = 1;
-                var p = video.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(function () {
-                        video.muted = true;
-                        video.play().catch(function () {});
-                        showTapToUnmute(true);
-                    });
-                }
-            }
-
-            overlay.addEventListener('click', enableSound);
+            overlay.addEventListener('click', unlockWithSound);
             overlay.addEventListener('touchend', function (e) {
                 e.preventDefault();
-                enableSound();
+                unlockWithSound();
             }, { passive: false });
-
-            video.addEventListener('volumechange', function () {
-                if (!video.muted && !video.paused) {
-                    showTapToUnmute(false);
-                }
-            });
-
-            startPlayback();
         })();
     </script>
 </body>
